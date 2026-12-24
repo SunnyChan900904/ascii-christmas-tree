@@ -1,0 +1,33 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:#0c0d10;color:#e9e6d8;font:14px/1.5 ui-monospace,Menlo,Consolas,'PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;overflow:hidden}
+#video{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none}
+#stage{position:relative;height:100dvh;margin:auto;display:flex;flex-direction:column}
+#scene{position:relative;flex:1;min-height:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#gl{position:absolute;inset:0;touch-action:none}
+#cam{position:absolute;z-index:2;left:20px;top:20px;width:min(30vw,400px);aspect-ratio:16/10;overflow:hidden;background:#1b1c21}
+/* stacked like the reel: camera on top third, tree below */
+.reel #stage{width:min(100vw,56.25dvh)}
+.reel #cam{position:relative;left:0;top:0;width:100%;height:33.3%;aspect-ratio:auto;flex:none}
+#hud{position:absolute;left:0;right:0;top:16px;padding:0 16px;text-align:center;pointer-events:none;text-shadow:0 0 6px #15161b,0 0 6px #15161b}
+#hint{font-size:16px}
+#bar{height:2px;width:160px;margin:8px auto;background:#ffffff22}
+#bar i{display:block;height:100%;width:0;background:#e6d9a0}
+#steps{list-style:none;padding:0;display:flex;justify-content:center;gap:12px;color:#9a998f;font-size:12px;flex-wrap:wrap}
+#steps .on{color:#e6d9a0}#steps .done{color:#7fc79c}
+#keys{position:absolute;right:20px;top:20px;display:grid;grid-template-columns:auto auto;gap:2px 12px;color:#9a998f;font-size:12px}
+kbd{font:inherit;color:#e9e6d8;text-align:right}
+#start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+h1{font-size:clamp(20px,4vw,30px);font-weight:500;text-wrap:balance}
+button{font:inherit;padding:11px 20px;border:1px solid #e6d9a0;background:#e6d9a0;color:#15161b;cursor:pointer}
+button.quiet{background:none;color:#e6d9a0}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.clean #hud,.clean #keys{display:none}
+.reel #keys,.reel #steps{display:none}.reel #hud{top:10px}.reel #hint{font-size:13px}
+@media(max-width:760px){#keys{display:none}}
+#lang{position:absolute;z-index:3;left:20px;bottom:20px;display:flex;background:#15161bcc;border:1px solid #e6d9a066}
+#lang button{padding:7px 14px;border:0;background:none;color:#c9c6b8;font-size:13px}
+#lang button[aria-pressed=true]{background:#e6d9a0;color:#15161b}
+.clean #lang{display:none}
+.reel #lang{left:12px;bottom:12px}

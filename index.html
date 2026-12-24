@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand-Grown Christmas Tree</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <section id="cam" hidden><canvas id="camCanvas"></canvas></section>
+  <section id="scene"><canvas id="gl"></canvas>
+    <div id="hud">
+      <p id="hint" aria-live="polite"></p>
+      <div id="bar"><i></i></div>
+      <ol id="steps"></ol>
+    </div>
+    <div id="start">
+      <h1 id="heading">Grow a tree with your hands</h1>
+      <p id="note">The camera picture is processed in your browser and never uploaded.</p>
+      <button id="go">Turn on camera</button>
+      <button id="nocam" class="quiet">Use mouse instead</button>
+    </div>
+    <p id="keys"></p>
+    <div id="lang" role="group" aria-label="Language / 語言">
+      <button data-lang="zh" lang="zh-Hant">中文</button><button data-lang="en" lang="en">English</button>
+    </div>
+  </section>
+</main>
+<video id="video" playsinline muted></video>
+<script type="module" src="main.js"></script>
+</body>
+</html>
